@@ -83,10 +83,11 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 		if (pref == null) {
 			// special case: null represents the overall root
 			// the root has 2 children, the system root and the user root
-			Preferences systemRoot = Preferences.systemRoot();
+			// if the user doesn't have admin privileges, systemRoot is trouble.
+//			Preferences systemRoot = Preferences.systemRoot();
 			Preferences userRoot = Preferences.userRoot();
 
-			children.add(createNode(systemRoot));
+//			children.add(createNode(systemRoot));
 			children.add(createNode(userRoot));
 		} else {
 			try {
