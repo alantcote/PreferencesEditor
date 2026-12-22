@@ -106,8 +106,9 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 					}
 				}
 			} catch (BackingStoreException e) {
-				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
-				e.printStackTrace();
+//				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
+//				e.printStackTrace();
+				System.err.println("PreferencesTreeItem.buildChildren(): " + e.getLocalizedMessage());
 				System.err.println("PreferencesTreeItem.buildChildren(): Anomalies may ensue.");
 			}
 		}
