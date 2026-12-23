@@ -84,10 +84,10 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 			// special case: null represents the overall root
 			// the root has 2 children, the system root and the user root
 			// if the user doesn't have admin privileges, systemRoot is trouble.
-//			Preferences systemRoot = Preferences.systemRoot();
+			Preferences systemRoot = Preferences.systemRoot();
 			Preferences userRoot = Preferences.userRoot();
 
-//			children.add(createNode(systemRoot));
+			children.add(createNode(systemRoot));
 			children.add(createNode(userRoot));
 		} else {
 			try {
@@ -107,10 +107,16 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 					}
 				}
 			} catch (BackingStoreException e) {
-//				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
-//				e.printStackTrace();
+				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
+				e.printStackTrace();
 				System.err.println("PreferencesTreeItem.buildChildren(): " + e.getLocalizedMessage());
-				System.err.println("PreferencesTreeItem.buildChildren(): Anomalies may ensue.");
+				
+				if (pref.isUserNode()) {
+					System.err.println("PreferencesTreeItem.buildChildren(): Anomalies may ensue.");
+				} else {
+					System.err.println("Access to the \"System\" preferences requires elevated privileges,");
+					System.err.println("so you may want to run this program as an admin or root.");
+				}
 			}
 		}
 
