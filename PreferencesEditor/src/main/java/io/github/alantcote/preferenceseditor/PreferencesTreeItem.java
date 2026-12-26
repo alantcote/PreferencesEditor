@@ -27,7 +27,11 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 	public void childAdded(NodeChangeEvent evt) {
 		Preferences addedPref = evt.getChild();
 
-		children.add(createNode(addedPref));
+		try {
+			children.add(createNode(addedPref));
+		} catch (BackingStoreException e) {
+			// ignore
+		}
 	}
 
 	/**
@@ -87,17 +91,22 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 			Preferences systemRoot = Preferences.systemRoot();
 			Preferences userRoot = Preferences.userRoot();
 
-			children.add(createNode(systemRoot));
-			children.add(createNode(userRoot));
+			try {
+				children.add(createNode(systemRoot));
+			} catch (BackingStoreException e) {
+				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
+				e.printStackTrace();
+				System.err.println("PreferencesTreeItem.buildChildren(): " + e.getLocalizedMessage());
+			}
+			
+			try {
+				children.add(createNode(userRoot));
+			} catch (BackingStoreException e) {
+				// ignore
+			}
 		} else {
 			try {
 				childrenNames = pref.childrenNames();
-
-//				System.out.println("PreferencesTreeItem.buildChildren(): childrenNames = " + childrenNames);
-
-//				for (String childName : childrenNames) {
-//					System.out.println("PreferencesTreeItem.buildChildren(): childName = " + childName);
-//				}
 
 				if (childrenNames.length > 0) {
 					for (String childName : childrenNames) {
@@ -125,7 +134,14 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 		return children;
 	}
 
-	protected TreeItem<Preferences> createNode(Preferences childPref) {
-		return new PreferencesTreeItem(childPref);
+	protected TreeItem<Preferences> createNode(Preferences childPref) throws BackingStoreException {
+		PreferencesTreeItem item = new PreferencesTreeItem(childPref);
+		
+		// if childPref is a system node, probe to make sure we have access
+		if (!childPref.isUserNode()) {
+			childPref.childrenNames();
+		}
+		
+		return item;
 	}
 }

@@ -6,7 +6,7 @@ module preferenceseditor {
 	exports io.github.alantcote.preferenceseditor;
 	
 	requires fxutilities;
-	requires java.prefs;
+	requires transitive java.prefs;
 	requires javafx.base;
 	requires javafx.controls;
 	requires javafx.fxml;
