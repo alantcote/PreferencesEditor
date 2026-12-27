@@ -40,18 +40,33 @@ public class PreferencesEditorController {
 	 */
 	protected PopupBrowserLauncher browserLauncher = null;
 
-	@FXML // Properties table Def column in the properties table
+	/**
+	 * Def column in the properties table.
+	 */
+	@FXML
 	protected TableColumn<Preference, String> defColumn;
 
-	@FXML // Error message Label
+	/**
+	 * Error message Label.
+	 */
+	@FXML
 	protected Label errMssgLabel;
 
+	/**
+	 * File/Exit menu item.
+	 */
 	@FXML
 	protected MenuItem fileExitMenuItem;
 
+	/**
+	 * Help/About menu item.
+	 */
 	@FXML
 	protected MenuItem helpAboutMenuItem;
 
+	/**
+	 * Help/Usage menu item.
+	 */
 	@FXML
 	protected MenuItem helpUsageMenuItem;
 
@@ -60,37 +75,77 @@ public class PreferencesEditorController {
 	 */
 	protected HostServices hostServices = null;
 
-	@FXML // Properties table Key column in the properties table
+	/**
+	 * Properties table Key column in the properties table.
+	 */
+	@FXML
 	protected TableColumn<Preference, String> keyColumn;
 
-	@FXML // URL location of the FXML file that was given to the FXMLLoader
+	/**
+	 * URL location of the FXML file that was given to the FXMLLoader.
+	 */
+	@FXML
 	protected URL location;
 
-	@FXML // TextField in the properties pane
+	/**
+	 * TextField in the properties pane.
+	 */
+	@FXML
 	protected TextField nodeNameTextField;
 
-	@FXML // Properties table in the properties pane
+	/**
+	 * Properties table in the properties pane.
+	 */
+	@FXML
 	protected TableView<Preference> prefsPaneTable;
 
-	@FXML // TreeView for preferences
+	/**
+	 * TreeView for preferences.
+	 */
+	@FXML
 	protected TreeView<Preferences> prefsTreeView;
 
-	@FXML // Cancel button in the properties pane
+	/**
+	 * Cancel button in the properties pane.
+	 */
+	@FXML
 	protected Button propsPaneApplyButton;
 
-	@FXML // Cancel button in the properties pane
+	/**
+	 * Cancel button in the properties pane.
+	 */
+	@FXML
 	protected Button propsPaneCancelButton;
 
+	/**
+	 * Properties pane controller.
+	 */
 	protected PropsPaneController propsPaneController;
 
-	@FXML // Name field in the properties pane
+	/**
+	 * Name field in the properties pane.
+	 */
+	@FXML
 	protected TextField propsPaneNameField;
 
-	@FXML // ResourceBundle that was given to the FXMLLoader
+	/**
+	 * ResourceBundle that was given to the FXMLLoader.
+	 */
+	@FXML
 	protected ResourceBundle resources;
 
-	@FXML // Root pane
+	/**
+	 * Root pane.
+	 */
+	@FXML
 	protected BorderPane rootPane;
+
+	/**
+	 * Construct a new object.
+	 */
+	public PreferencesEditorController() {
+		super();
+	}
 
 	/**
 	 * Called by the FXML loader after the FXML scene graph info has been

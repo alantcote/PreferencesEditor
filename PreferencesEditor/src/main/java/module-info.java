@@ -1,4 +1,5 @@
 /**
+ * The PreferencesEditor module.
  * @author alantcote
  *
  */

@@ -8,6 +8,13 @@ import javafx.util.StringConverter;
 public class String2StringConverter extends StringConverter<String> {
 
 	/**
+	 * Construct a new object.
+	 */
+	public String2StringConverter() {
+		super();
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override

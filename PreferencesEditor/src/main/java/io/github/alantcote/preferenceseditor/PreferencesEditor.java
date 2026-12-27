@@ -31,6 +31,13 @@ public class PreferencesEditor extends Application {
 	protected WindowPrefs windowPrefs = null;
 
 	/**
+	 * Construct a new object.
+	 */
+	public PreferencesEditor() {
+		super();
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override

@@ -109,14 +109,14 @@ public class PropsPaneController {
 		keyColumn.setCellValueFactory(new Callback<CellDataFeatures<Preference, String>, ObservableValue<String>>() {
 			public ObservableValue<String> call(CellDataFeatures<Preference, String> p) {
 				// p.getValue() returns the Key value for a particular TableView row
-				return p.getValue().keyProperty();
+				return p.getValue().getKeyProperty();
 			}
 		});
 		defColumn.setCellFactory(new PrefTableCellFactory(this));
 		defColumn.setCellValueFactory(new Callback<CellDataFeatures<Preference, String>, ObservableValue<String>>() {
 			public ObservableValue<String> call(CellDataFeatures<Preference, String> p) {
 				// p.getValue() returns the Def value for a particular TableView row
-				return p.getValue().defProperty();
+				return p.getValue().getDefProperty();
 			}
 		});
 		prefsTable.setOnContextMenuRequested(new PrefTableContextMenuRequestHandler(prefsTable, this));

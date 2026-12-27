@@ -28,36 +28,36 @@ public class Preference {
 	}
 
 	/**
-	 * Get the preference definition/value property.
-	 * @return The preference definition/value property.
+	 * Get the def value.
+	 * @return The preference definition/value.
 	 */
-	public StringProperty defProperty() {
+	public String getDef() {
+		return getDefProperty().get();
+	}
+
+	/**
+	 * Get the def property.
+	 * @return The def property.
+	 */
+	public StringProperty getDefProperty() {
 		if (def == null)
 			def = new SimpleStringProperty(this, "def");
 		return def;
 	}
 
 	/**
-	 * Get the preference definition/value.
-	 * @return The preference definition/value.
-	 */
-	public String getDef() {
-		return defProperty().get();
-	}
-
-	/**
-	 * Get the preference key.
+	 * Get the key value.
 	 * @return The preference key.
 	 */
 	public String getKey() {
-		return keyProperty().get();
+		return getKeyProperty().get();
 	}
 
 	/**
-	 * Get the preference key property.
-	 * @return The preference key property.
+	 * Get the key property.
+	 * @return The key property.
 	 */
-	public StringProperty keyProperty() {
+	public StringProperty getKeyProperty() {
 		if (key == null)
 			key = new SimpleStringProperty(this, "key");
 		return key;
@@ -68,7 +68,7 @@ public class Preference {
 	 * @param value The new preference definition/value.
 	 */
 	public void setDef(String value) {
-		defProperty().set(value);
+		getDefProperty().set(value);
 	}
 
 	/**
@@ -76,7 +76,7 @@ public class Preference {
 	 * @param value The new preference key.
 	 */
 	public void setKey(String value) {
-		keyProperty().set(value);
+		getKeyProperty().set(value);
 	}
 
 }
