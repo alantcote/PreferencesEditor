@@ -8,7 +8,7 @@ module preferenceseditor {
 	requires fxutilities;
 	requires transitive java.prefs;
 	requires javafx.base;
-	requires javafx.controls;
+	requires transitive javafx.controls;
 	requires javafx.fxml;
 	requires transitive javafx.graphics;
 	requires javafx.web;

@@ -9,9 +9,20 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.TreeItem;
 
+/**
+ * A preferences tree item.
+ */
 public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeChangeListener {
+	
+	/**
+	 * This object's child items cache.
+	 */
 	protected ObservableList<TreeItem<Preferences>> children = super.getChildren();
 
+	/**
+	 * Construct a new object.
+	 * @param prefs The preferences node to wrap.
+	 */
 	public PreferencesTreeItem(Preferences prefs) {
 		super(prefs);
 
@@ -21,68 +32,14 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Load the children of an item.
+	 * @param treeItem The item whose child items are to be loaded.
+	 * @return The list of child items.
 	 */
-	@Override
-	public void childAdded(NodeChangeEvent evt) {
-		Preferences addedPref = evt.getChild();
-
-		try {
-			children.add(createNode(addedPref));
-		} catch (BackingStoreException e) {
-			// ignore
-		}
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public void childRemoved(NodeChangeEvent evt) {
-		Preferences removedPref = evt.getChild();
-		PreferencesTreeItem removedItem = null;
-
-		for (TreeItem<Preferences> childItem : children) {
-			if (childItem instanceof PreferencesTreeItem) {
-				if (removedPref.equals(childItem.getValue())) {
-					removedItem = (PreferencesTreeItem) childItem;
-				}
-			}
-		}
-
-		if (removedItem != null) {
-			children.remove(removedItem);
-		}
-	}
-
-	@Override
-	public ObservableList<TreeItem<Preferences>> getChildren() {
-//		System.out.println("PreferencesTreeItem.getChildren(): pref = " + getValue());
-
-		if (children.isEmpty()) {
-			children.addAll(buildChildren(this));
-		}
-
-//		System.out.println("PreferencesTreeItem.getChildren(): children = " + children);
-
-		return children;
-	}
-
-	@Override
-	public boolean isLeaf() {
-		boolean myLeaf = (0 == getChildren().size());
-
-//		System.out.println("PreferencesTreeItem.isLeaf(): myLeaf = " + myLeaf);
-
-		return myLeaf;
-	}
-
 	protected ObservableList<TreeItem<Preferences>> buildChildren(TreeItem<Preferences> treeItem) {
 		ObservableList<TreeItem<Preferences>> children = FXCollections.observableArrayList();
 		Preferences pref = treeItem.getValue();
 		String[] childrenNames;
-
-//		System.out.println("PreferencesTreeItem.buildChildren(): pref = " + pref);
 
 		if (pref == null) {
 			// special case: null represents the overall root
@@ -129,11 +86,50 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 			}
 		}
 
-//		System.out.println("PreferencesTreeItem.buildChildren(): children = " + children);
-
 		return children;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void childAdded(NodeChangeEvent evt) {
+		Preferences addedPref = evt.getChild();
+
+		try {
+			children.add(createNode(addedPref));
+		} catch (BackingStoreException e) {
+			// ignore
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void childRemoved(NodeChangeEvent evt) {
+		Preferences removedPref = evt.getChild();
+		PreferencesTreeItem removedItem = null;
+
+		for (TreeItem<Preferences> childItem : children) {
+			if (childItem instanceof PreferencesTreeItem) {
+				if (removedPref.equals(childItem.getValue())) {
+					removedItem = (PreferencesTreeItem) childItem;
+				}
+			}
+		}
+
+		if (removedItem != null) {
+			children.remove(removedItem);
+		}
+	}
+
+	/**
+	 * Create a new item to wrap a given preferences node.
+	 * @param childPref The preferences node.
+	 * @return The new item.
+	 * @throws BackingStoreException If one is thrown during childPref access.
+	 */
 	protected TreeItem<Preferences> createNode(Preferences childPref) throws BackingStoreException {
 		PreferencesTreeItem item = new PreferencesTreeItem(childPref);
 		
@@ -143,5 +139,29 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 		}
 		
 		return item;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public ObservableList<TreeItem<Preferences>> getChildren() {
+//		System.out.println("PreferencesTreeItem.getChildren(): pref = " + getValue());
+
+		if (children.isEmpty()) {
+			children.addAll(buildChildren(this));
+		}
+		
+		return children;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public boolean isLeaf() {
+		boolean myLeaf = (0 == getChildren().size());
+
+		return myLeaf;
 	}
 }

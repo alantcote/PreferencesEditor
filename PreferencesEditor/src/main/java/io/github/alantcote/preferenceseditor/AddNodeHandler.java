@@ -16,13 +16,26 @@ import javafx.scene.control.DialogPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TreeView;
 
+/**
+ * A handler for "add node" events.
+ */
 public class AddNodeHandler implements EventHandler<ActionEvent> {
+	/**
+	 * The tree cell being monitored by this object.
+	 */
 	protected PreferencesTreeCell preferencesTreeCell;
 
+	/**
+	 * Construct a new object.
+	 * @param preferencesTreeCell The tree cell to monitor.
+	 */
 	public AddNodeHandler(PreferencesTreeCell preferencesTreeCell) {
 		this.preferencesTreeCell = preferencesTreeCell;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public void handle(ActionEvent event) {
 		// pop up a dialog to facilitate entry of the new node name
@@ -48,6 +61,9 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 
 		nameTextProp.addListener(new ChangeListener<String>() {
 
+			/**
+			 * {@inheritDoc}
+			 */
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				boolean validSyntax = true;
@@ -82,7 +98,7 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 					if (existingPref != null) {
 						newPref = existingPref.node(newName);
 
-						System.out.println("newPref = " + newPref);
+//						System.out.println("newPref = " + newPref);
 
 						try {
 							newPref.flush();

@@ -10,17 +10,30 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 
+/**
+ * A handler for tree node events.
+ */
 public class DeleteNodeHandler implements EventHandler<ActionEvent> {
+	/**
+	 * The tree cell being monitored.
+	 */
 	protected PreferencesTreeCell theTreeCell;
 
+	/**
+	 * Construct a new object.
+	 * @param preferencesTreeCell The tree cell to monitor.
+	 */
 	public DeleteNodeHandler(PreferencesTreeCell preferencesTreeCell) {
 		theTreeCell = preferencesTreeCell;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public void handle(ActionEvent event) {
 		// pop up a dialog to question the deletion
-		System.out.println("DeletePrefHandler.handle(): entry");
+//		System.out.println("DeletePrefHandler.handle(): entry");
 
 		ButtonType okButtonType = ButtonType.OK;
 		Dialog<ButtonType> dialog = new Dialog<>();
@@ -37,14 +50,11 @@ public class DeleteNodeHandler implements EventHandler<ActionEvent> {
 		if (result.isPresent()) {
 			ButtonType resultType = result.get();
 
-			System.out.println("DeletePrefHandler.handle(): result = " + resultType);
+//			System.out.println("DeletePrefHandler.handle(): result = " + resultType);
 
 			if (okButtonType == resultType) {
 				try {
 					pref.removeNode();
-
-//					parentTreeItem.setChildItemsCached(false);
-//					theTreeCell.getTreeView().refresh();
 				} catch (BackingStoreException e) {
 					// report it and continue
 					System.err.println("DeletePrefHandler.handle(): caught . . .");

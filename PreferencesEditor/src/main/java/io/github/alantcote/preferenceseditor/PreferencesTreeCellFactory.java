@@ -7,27 +7,25 @@ import javafx.scene.control.TreeCell;
 import javafx.scene.control.TreeView;
 import javafx.scene.input.MouseEvent;
 import javafx.util.Callback;
-//import net.sf.cotelab.jfxdemo.prefbrowser.ContextMenuRequestHandler;
-//import net.sf.cotelab.jfxdemo.prefbrowser.PrefTreeCell;
-//import net.sf.cotelab.jfxdemo.prefbrowser.PreferencesBrowser;
 
+/**
+ * A factory for PreferencesTreeCell objects.
+ */
 public class PreferencesTreeCellFactory implements Callback<TreeView<Preferences>, TreeCell<Preferences>> {
-//	protected PreferencesBrowser preferencesBrowser = null;
 
+	/**
+	 * Construct a new object.
+	 */
 	public PreferencesTreeCellFactory() {
 		super();
-
-//		this.preferencesBrowser = preferencesBrowser;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public TreeCell<Preferences> call(TreeView<Preferences> param) {
 		final TreeCell<Preferences> tc = new PreferencesTreeCell();
-//		ObjectProperty<EventHandler<? super ContextMenuEvent>> ocmr = tc.onContextMenuRequestedProperty();
-
-//	System.out.println("PreferencesTreeCellFactory.call: param = " + param);
-
-//		ocmr.setValue(new ContextMenuRequestHandler(tc));
 
 		tc.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
 

@@ -11,18 +11,30 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 
+/**
+ * The main class for the application.
+ */
 public class PreferencesEditor extends Application {
+	/**
+	 * The program entry point.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args) {
 		launch(args);
 	}
 
+	/**
+	 * Window preferences.
+	 */
 	protected WindowPrefs windowPrefs = null;
 
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public void start(Stage primaryStage) {
 		try {
 			BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("PreferencesEditor.fxml"));
-//			Scene scene = new Scene(root,1000,900);
 			Scene scene = new Scene(root);
 
 			root.setUserData(getHostServices()); // covert communication to controller

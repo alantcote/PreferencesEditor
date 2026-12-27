@@ -22,37 +22,76 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Callback;
 
+/**
+ * A controller for the properties pane.
+ */
 public class PropsPaneController {
-	// Cancel button in the properties pane
+	/**
+	 * Apply button in the properties pane.
+	 */
 	protected Button applyButton;
 
-	// Cancel button in the properties pane
+	/**
+	 * Cancel button in the properties pane.
+	 */
 	protected Button cancelButton;
 
-	// Properties table Def column in the properties table
+	/**
+	 * Properties table Def column in the properties table.
+	 */
 	protected TableColumn<Preference, String> defColumn;
 
-	// The state of editing vs. not editing
+	/**
+	 * The state of editing vs. not editing.
+	 */
 	protected boolean editing = false;
 
-	// Error message Label
+	/**
+	 * Error message Label.
+	 */
 	protected Label errMssgLabel;
 
-	// Properties table Key column in the properties table
+	/**
+	 * Properties table Key column.
+	 */
 	protected TableColumn<Preference, String> keyColumn;
 
-	// TextField in the properties pane
+	/**
+	 * TextField in the properties pane.
+	 */
 	protected TextField nodeNameTextField;
 
+	/**
+	 * The list of preferences.
+	 */
 	protected List<Preference> preferenceList = new ArrayList<Preference>();
 
+	/**
+	 * The observable list of preferences.
+	 */
 	protected ObservableList<Preference> preferenceMembers = FXCollections.observableArrayList(preferenceList);
 
-	// The item whose properties are being considered
+	/**
+	 * The item whose properties are being considered.
+	 */
 	protected SimpleObjectProperty<Preferences> preferencesProperty = new SimpleObjectProperty<>();
-	// Properties table in the properties pane
+	
+	/**
+	 * Properties table in the properties pane.
+	 */
 	protected TableView<Preference> prefsTable;
 
+	/**
+	 * Construct a new object.
+	 * @param defColumn The definition column in the table.
+	 * @param errMssgLabel A label to contain error messages.
+	 * @param keyColumn The key column in the table.
+	 * @param aNodeNameTextField The node name text field.
+	 * @param prefsPaneTable The table.
+	 * @param propsPaneApplyButton The Apply button.
+	 * @param propsPaneCancelButton The Cancel button.
+	 * @param propsPaneNameField The name field.
+	 */
 	public PropsPaneController(TableColumn<Preference, String> defColumn, Label errMssgLabel,
 			TableColumn<Preference, String> keyColumn, TextField aNodeNameTextField,
 			TableView<Preference> prefsPaneTable, Button propsPaneApplyButton, Button propsPaneCancelButton,
@@ -64,8 +103,6 @@ public class PropsPaneController {
 		prefsTable = prefsPaneTable;
 		applyButton = propsPaneApplyButton;
 		cancelButton = propsPaneCancelButton;
-
-//		System.out.println("PropsPaneController.PropsPaneController(): nodeNameTextField = " + nodeNameTextField);
 
 		prefsTable.setItems(preferenceMembers);
 		keyColumn.setCellFactory(new PrefTableCellFactory(this));
@@ -116,18 +153,27 @@ public class PropsPaneController {
 		});
 	}
 
+	/**
+	 * Get the preferences property.
+	 * @return The preferences property.
+	 */
 	public ReadOnlyObjectProperty<Preferences> getPreferencesProperty() {
 		return preferencesProperty;
 	}
 
+	/**
+	 * Set the preferences item.
+	 * @param prefsItem The preferences item.
+	 */
 	public void setPreferences(Preferences prefsItem) {
 		setPreferencesProp(prefsItem);
-
-//		System.out.println("PropsPaneController.setPreferencesItem(): prefsItem = " + prefsItem);
 
 		cancelEditing();
 	}
 
+	/**
+	 * Cancel the changes, if any.
+	 */
 	protected void cancelEditing() {
 		Preferences prefsItem = getPreferences();
 
@@ -146,6 +192,9 @@ public class PropsPaneController {
 		setTableContent(prefsItem);
 	}
 
+	/**
+	 * Write the content as edited to the preference item.
+	 */
 	protected void commitEditing() {
 		errMssgLabel.setText("");
 
@@ -157,7 +206,10 @@ public class PropsPaneController {
 
 	}
 
-	// return true if commit succeeds
+	/**
+	 * Commit the edited material to the preferences node.
+	 * @return True if the commit succeeds. 
+	 */
 	protected boolean doCommit() {
 		ArrayList<Preference> prefItems = new ArrayList<>(preferenceMembers);
 		Preferences prefs = preferencesProperty.get();
@@ -204,11 +256,18 @@ public class PropsPaneController {
 		return true;
 	}
 
+	/**
+	 * Get the preferences.
+	 * @return The preferences.
+	 */
 	protected Preferences getPreferences() {
 		return preferencesProperty.get();
 	}
 
-	// return true if the displayed content passes validity checks
+	/**
+	 * Determine whether the displayed content passes validity checks.
+	 * @return True if the content passes.
+	 */
 	protected boolean isDisplayedContentValid() {
 		if (!isDisplayedNameValid()) {
 			return false;
@@ -218,6 +277,11 @@ public class PropsPaneController {
 	}
 
 	// return true if nodeNameTextField passes validity checks
+
+	/**
+	 * Determine whether the displayed name passes validity checks.
+	 * @return True if the name passes.
+	 */
 	protected boolean isDisplayedNameValid() {
 		Preferences prefsItem = getPreferences();
 		String oldName = prefsItem.name();
@@ -261,7 +325,10 @@ public class PropsPaneController {
 		return true;
 	}
 
-	// return true if the displayed table content passes validity checks
+	/**
+	 * Determine whether the displayed table content passes validity checks.
+	 * @return True if the content passes.
+	 */
 	protected boolean isDisplayedTableContentValid() {
 		HashSet<String> keySet = new HashSet<>();
 
@@ -293,6 +360,10 @@ public class PropsPaneController {
 		return true;
 	}
 
+	/**
+	 * Set the editing status.
+	 * @param editing The editing state.
+	 */
 	protected void setEditing(boolean editing) {
 		this.editing = editing;
 
@@ -300,15 +371,26 @@ public class PropsPaneController {
 		cancelButton.setDisable(!editing);
 	}
 
+	/**
+	 * Set the name field content.
+	 * @param preferencesItem The source of the name field content to use.
+	 */
 	protected void setNameFieldContent(Preferences preferencesItem) {
-//		System.out.println("PropsPaneController.setNameFieldContent(): preferencesItem = " + preferencesItem);
 		nodeNameTextField.setText(PreferencesTreeCell.textForPref(preferencesItem));
 	}
 
+	/**
+	 * Set the preferences property.
+	 * @param prefs The new property.
+	 */
 	protected void setPreferencesProp(Preferences prefs) {
 		preferencesProperty.set(prefs);
 	}
 
+	/**
+	 * Set the table content as given by a preferences node.
+	 * @param prefsItem The preferences node.
+	 */
 	protected void setTableContent(Preferences prefsItem) {
 		preferenceMembers.clear();
 
@@ -328,6 +410,9 @@ public class PropsPaneController {
 		}
 	}
 
+	/**
+	 * Start editing.
+	 */
 	protected void startEditing() {
 		setEditing(true);
 	}

@@ -14,11 +14,23 @@ import javafx.scene.web.WebView;
  * @author alantcote
  */
 public class PopupBrowserLauncher {
+	/**
+	 * The host services to use.
+	 */
 	protected HostServices hostServices = null;
 
+	/**
+	 * Construct a new object.
+	 * 
+	 * This doesn't do much.
+	 */
 	public PopupBrowserLauncher() {
 	}
 
+	/**
+	 * Construct a new object.
+	 * @param theHostServices The host services to use.
+	 */
 	public PopupBrowserLauncher(HostServices theHostServices) {
 		hostServices = theHostServices;
 	}

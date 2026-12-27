@@ -21,10 +21,23 @@ import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Constructed by the FXML loader, this object wraps the scene graph.
+ */
 public class PreferencesEditorController {
+	/**
+	 * The name of the "Help/About" resource.
+	 */
 	public static final String HELP_ABOUT_RESOURCE = "helpAbout.html";
+	
+	/**
+	 * The URL to the "Help/Usage" material.
+	 */
 	public static final String HELP_USAGE_URL = "https://github.com/alantcote/PreferencesEditor/wiki/Usage";
 
+	/**
+	 * The browser launcher.
+	 */
 	protected PopupBrowserLauncher browserLauncher = null;
 
 	@FXML // Properties table Def column in the properties table
@@ -42,6 +55,9 @@ public class PreferencesEditorController {
 	@FXML
 	protected MenuItem helpUsageMenuItem;
 
+	/**
+	 * The host services.
+	 */
 	protected HostServices hostServices = null;
 
 	@FXML // Properties table Key column in the properties table
@@ -58,7 +74,6 @@ public class PreferencesEditorController {
 
 	@FXML // TreeView for preferences
 	protected TreeView<Preferences> prefsTreeView;
-//	protected TreeView<String> prefsTreeView;
 
 	@FXML // Cancel button in the properties pane
 	protected Button propsPaneApplyButton;
@@ -77,12 +92,18 @@ public class PreferencesEditorController {
 	@FXML // Root pane
 	protected BorderPane rootPane;
 
-	@FXML // This method is called by the FXMLLoader when initialization is complete
+	/**
+	 * Called by the FXML loader after the FXML scene graph info has been
+	 * loaded, this method applies needed tweaks to the scene graph.
+	 */
+	@FXML
 	protected void initialize() {
-//		System.out.println("SampleController.initialize(): prefsTreeView.getClass() = " + prefsTreeView.getClass());
 
 		fileExitMenuItem.setOnAction(new EventHandler<ActionEvent>() {
 
+			/**
+			 * {@inheritDoc}
+			 */
 			@Override
 			public void handle(ActionEvent arg0) {
 				System.exit(0);
@@ -92,6 +113,9 @@ public class PreferencesEditorController {
 
 		helpUsageMenuItem.setOnAction(new EventHandler<ActionEvent>() {
 
+			/**
+			 * {@inheritDoc}
+			 */
 			@Override
 			public void handle(ActionEvent arg0) {
 				setupBrowserLauncher();
@@ -103,6 +127,9 @@ public class PreferencesEditorController {
 
 		helpAboutMenuItem.setOnAction(new EventHandler<ActionEvent>() {
 
+			/**
+			 * {@inheritDoc}
+			 */
 			@Override
 			public void handle(ActionEvent arg0) {
 				URL url = getClass().getResource(HELP_ABOUT_RESOURCE);
@@ -125,6 +152,9 @@ public class PreferencesEditorController {
 		prefsTreeView.getSelectionModel().selectIndices(0);
 	}
 
+	/**
+	 * Initialize the tree view.
+	 */
 	protected void inizPrefsTreeView() {
 		PreferencesTreeItem rootTreeItem = new PreferencesTreeItem(null);
 
@@ -133,13 +163,18 @@ public class PreferencesEditorController {
 		prefsTreeView.refresh();
 	}
 
+	/**
+	 * Initialize the property details pane.
+	 */
 	protected void inizPropsPane() {
-//		System.out.println("PreferencesEditorController.inizPropsPane(): nodeNameTextField = " + nodeNameTextField);
 
 		propsPaneController = new PropsPaneController(defColumn, errMssgLabel, keyColumn, nodeNameTextField,
 				prefsPaneTable, propsPaneApplyButton, propsPaneCancelButton, propsPaneNameField);
 	}
 
+	/**
+	 * Set up the browser launcher.
+	 */
 	protected void setupBrowserLauncher() {
 		if (browserLauncher == null) {
 			Object userObject = rootPane.getUserData();
@@ -152,16 +187,20 @@ public class PreferencesEditorController {
 		}
 	}
 
+	/**
+	 * Connect the property details pane to the properties tree view.
+	 */
 	protected void wirePropsPaneToPrefsTreeView() {
 		MultipleSelectionModel<TreeItem<Preferences>> treeSelModel = prefsTreeView.getSelectionModel();
 		ObservableList<? extends Integer> prefsTreeViewSelectIndices = treeSelModel.getSelectedIndices();
-
-//		System.out.println("PropsPaneController.wirePropsPaneToPrefsTreeView(): entry");
 
 		propsPaneController.setPreferences(null);
 
 		prefsTreeViewSelectIndices.addListener(new ListChangeListener<Integer>() {
 
+			/**
+			 * {@inheritDoc}
+			 */
 			@Override
 			public void onChanged(Change<? extends Integer> arg0) {
 //				System.out.println("prefsTreeView selection change: arg0 = " + arg0);

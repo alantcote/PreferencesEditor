@@ -7,16 +7,34 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableView;
 import javafx.scene.input.ContextMenuEvent;
 
+/**
+ * A handler for context menu requests on a table cell.
+ */
 public class PrefTableCellContextMenuRequestHandler implements EventHandler<ContextMenuEvent> {
+	/**
+	 * The table cell being monitored.
+	 */
 	protected PrefTableCell prefTableCell;
+	
+	/**
+	 * The property details pane controller.
+	 */
 	protected PropsPaneController propsPaneController;
 
+	/**
+	 * Construct a new object.
+	 * @param aPrefTableCell The table cell to monitor.
+	 * @param aPropsPaneController The property details pane controller.
+	 */
 	public PrefTableCellContextMenuRequestHandler(PrefTableCell aPrefTableCell,
 			PropsPaneController aPropsPaneController) {
 		prefTableCell = aPrefTableCell;
 		propsPaneController = aPropsPaneController;
 	}
 
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public void handle(ContextMenuEvent event) {
 		ContextMenu theMenu = new ContextMenu();
