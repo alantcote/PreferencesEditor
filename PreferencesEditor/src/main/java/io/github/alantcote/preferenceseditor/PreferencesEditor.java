@@ -20,6 +20,8 @@ public class PreferencesEditor extends Application {
 	 * @param args The command line arguments.
 	 */
 	public static void main(String[] args) {
+		System.out.println("PreferencesEditor.main(): Starting . . .");
+		
 		launch(args);
 	}
 
