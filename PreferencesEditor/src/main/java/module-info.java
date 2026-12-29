@@ -13,6 +13,11 @@ module preferenceseditor {
 	requires javafx.fxml;
 	requires transitive javafx.graphics;
 	requires javafx.web;
+	requires jmock;
+	requires org.hamcrest;
+	requires jmock.imposters;
+//	requires org.testfx.junit5;
+	requires org.junit.jupiter.api;
 	
 	opens io.github.alantcote.preferenceseditor to javafx.fxml;
 }

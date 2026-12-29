@@ -10,12 +10,12 @@ public class Preference {
 	/**
 	 * The preference definition/value.
 	 */
-	private StringProperty def;
+	protected StringProperty def;
 	
 	/**
 	 * The preference key.
 	 */
-	private StringProperty key;
+	protected StringProperty key;
 
 	/**
 	 * Construct a new object.
