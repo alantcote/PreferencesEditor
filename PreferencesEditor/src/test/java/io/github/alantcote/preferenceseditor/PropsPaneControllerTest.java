@@ -50,86 +50,6 @@ class PropsPaneControllerTest {
     }
 
 	/**
-	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#PropsPaneController(javafx.scene.control.TableColumn, javafx.scene.control.Label, javafx.scene.control.TableColumn, javafx.scene.control.TextField, javafx.scene.control.TableView, javafx.scene.control.Button, javafx.scene.control.Button, javafx.scene.control.TextField)}.
-	 */
-	@Test
-	void testPropsPaneController() {
-		TableView<Preference> concreteTable = new TableView<>();
-		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
-		Label concreteErrMssgLabel = new Label();
-		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
-		TextField concreteANodeNameTextField = new TextField();
-		Button concretePropsPaneApplyButton = new Button();
-		Button concretePropsPaneCancelButton = new Button();
-		TextField concretePropsPaneNameField = new TextField();
-		
-		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
-				concreteErrMssgLabel, concreteKeyColumn,
-				concreteANodeNameTextField, concreteTable,
-				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
-				concretePropsPaneNameField);
-		
-		assertNotNull(fixture);
-	}
-
-	/**
-	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#getPreferencesProperty()}.
-	 */
-	@Test
-	void testGetPreferencesProperty() {
-		TableView<Preference> concreteTable = new TableView<>();
-		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
-		Label concreteErrMssgLabel = new Label();
-		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
-		TextField concreteANodeNameTextField = new TextField();
-		Button concretePropsPaneApplyButton = new Button();
-		Button concretePropsPaneCancelButton = new Button();
-		TextField concretePropsPaneNameField = new TextField();
-		
-		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
-				concreteErrMssgLabel, concreteKeyColumn,
-				concreteANodeNameTextField, concreteTable,
-				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
-				concretePropsPaneNameField);
-		
-		assertNotNull(fixture);
-		
-		ReadOnlyObjectProperty<Preferences> response =
-				fixture.getPreferencesProperty();
-		
-		assertNotNull(response);
-		assertTrue(response instanceof ReadOnlyObjectProperty);
-	}
-
-	/**
-	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#setPreferences(java.util.prefs.Preferences)}.
-	 */
-	@Test
-	void testSetPreferences() {
-		TableView<Preference> concreteTable = new TableView<>();
-		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
-		Label concreteErrMssgLabel = new Label();
-		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
-		TextField concreteANodeNameTextField = new TextField();
-		Button concretePropsPaneApplyButton = new Button();
-		Button concretePropsPaneCancelButton = new Button();
-		TextField concretePropsPaneNameField = new TextField();
-		Preferences concretePreferences = Preferences.userRoot();
-		
-		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
-				concreteErrMssgLabel, concreteKeyColumn,
-				concreteANodeNameTextField, concreteTable,
-				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
-				concretePropsPaneNameField);
-		
-		assertNotNull(fixture);
-		
-		fixture.setPreferences(concretePreferences);
-		
-		assertEquals(concretePreferences, fixture.getPreferences());
-	}
-
-	/**
 	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#cancelEditing()}.
 	 */
 	@Test
@@ -261,6 +181,35 @@ class PropsPaneControllerTest {
 	}
 
 	/**
+	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#getPreferencesProperty()}.
+	 */
+	@Test
+	void testGetPreferencesProperty() {
+		TableView<Preference> concreteTable = new TableView<>();
+		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
+		Label concreteErrMssgLabel = new Label();
+		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
+		TextField concreteANodeNameTextField = new TextField();
+		Button concretePropsPaneApplyButton = new Button();
+		Button concretePropsPaneCancelButton = new Button();
+		TextField concretePropsPaneNameField = new TextField();
+		
+		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
+				concreteErrMssgLabel, concreteKeyColumn,
+				concreteANodeNameTextField, concreteTable,
+				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
+				concretePropsPaneNameField);
+		
+		assertNotNull(fixture);
+		
+		ReadOnlyObjectProperty<Preferences> response =
+				fixture.getPreferencesProperty();
+		
+		assertNotNull(response);
+		assertTrue(response instanceof ReadOnlyObjectProperty);
+	}
+
+	/**
 	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#isDisplayedContentValid()}.
 	 * @throws BackingStoreException 
 	 */
@@ -367,6 +316,29 @@ class PropsPaneControllerTest {
 	}
 
 	/**
+	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#PropsPaneController(javafx.scene.control.TableColumn, javafx.scene.control.Label, javafx.scene.control.TableColumn, javafx.scene.control.TextField, javafx.scene.control.TableView, javafx.scene.control.Button, javafx.scene.control.Button, javafx.scene.control.TextField)}.
+	 */
+	@Test
+	void testPropsPaneController() {
+		TableView<Preference> concreteTable = new TableView<>();
+		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
+		Label concreteErrMssgLabel = new Label();
+		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
+		TextField concreteANodeNameTextField = new TextField();
+		Button concretePropsPaneApplyButton = new Button();
+		Button concretePropsPaneCancelButton = new Button();
+		TextField concretePropsPaneNameField = new TextField();
+		
+		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
+				concreteErrMssgLabel, concreteKeyColumn,
+				concreteANodeNameTextField, concreteTable,
+				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
+				concretePropsPaneNameField);
+		
+		assertNotNull(fixture);
+	}
+
+	/**
 	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#setEditing(boolean)}.
 	 */
 	@Test
@@ -426,6 +398,34 @@ class PropsPaneControllerTest {
 		fixture.setNameFieldContent(childPreferences);
 		
 		assertEquals(CHILDPREFERENCESNAME, fixture.nodeNameTextField.getText());
+	}
+
+	/**
+	 * Test method for {@link io.github.alantcote.preferenceseditor.PropsPaneController#setPreferences(java.util.prefs.Preferences)}.
+	 */
+	@Test
+	void testSetPreferences() {
+		TableView<Preference> concreteTable = new TableView<>();
+		TableColumn<Preference, String> concreteDefColumn = new TableColumn<>();
+		Label concreteErrMssgLabel = new Label();
+		TableColumn<Preference, String> concreteKeyColumn = new TableColumn<>();
+		TextField concreteANodeNameTextField = new TextField();
+		Button concretePropsPaneApplyButton = new Button();
+		Button concretePropsPaneCancelButton = new Button();
+		TextField concretePropsPaneNameField = new TextField();
+		Preferences concretePreferences = Preferences.userRoot();
+		
+		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
+				concreteErrMssgLabel, concreteKeyColumn,
+				concreteANodeNameTextField, concreteTable,
+				concretePropsPaneApplyButton, concretePropsPaneCancelButton,
+				concretePropsPaneNameField);
+		
+		assertNotNull(fixture);
+		
+		fixture.setPreferences(concretePreferences);
+		
+		assertEquals(concretePreferences, fixture.getPreferences());
 	}
 
 	/**
@@ -495,8 +495,8 @@ class PropsPaneControllerTest {
 		Button concretePropsPaneApplyButton = new Button();
 		Button concretePropsPaneCancelButton = new Button();
 		TextField concretePropsPaneNameField = new TextField();
-		Preferences concretePreferences = Preferences.userRoot();
-		Preferences childPreferences = concretePreferences.node(CHILDPREFERENCESNAME);
+//		Preferences concretePreferences = Preferences.userRoot(); 
+//		Preferences childPreferences = concretePreferences.node(CHILDPREFERENCESNAME);
 		PropsPaneController fixture = new PropsPaneController(concreteDefColumn,
 				concreteErrMssgLabel, concreteKeyColumn,
 				concreteANodeNameTextField, concreteTable,

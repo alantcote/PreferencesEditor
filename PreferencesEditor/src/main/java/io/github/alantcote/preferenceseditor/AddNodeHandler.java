@@ -40,7 +40,7 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 	public void handle(ActionEvent event) {
 		// pop up a dialog to facilitate entry of the new node name
 		// make the new node beneath the existing one
-		System.out.println("add child selected");
+//		System.out.println("add child selected");
 
 		ButtonType okButtonType = ButtonType.OK;
 		Dialog<ButtonType> dialog = new Dialog<>();
@@ -65,7 +65,8 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 			 * {@inheritDoc}
 			 */
 			@Override
-			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+			public void changed(ObservableValue<? extends String> observable,
+					String oldValue, String newValue) {
 				boolean validSyntax = true;
 
 				if (newValue.isEmpty()) {
@@ -82,15 +83,15 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 		if (result.isPresent()) {
 			ButtonType resultType = result.get();
 
-			System.out.println("add child handler: result = " + resultType);
+//			System.out.println("add child handler: result = " + resultType);
 
 			if (okButtonType == resultType) {
 				String newName = nameField.getText();
 
-				System.out.println("addition authorized with name \"" + newName + "\".");
+//				System.out.println("addition authorized with name \"" + newName + "\".");
 
 				if (newName.isEmpty()) {
-					System.out.println("denied: the name is empty");
+//					System.out.println("denied: the name is empty");
 				} else {
 					Preferences existingPref = preferencesTreeCell.getItem();
 					Preferences newPref;
@@ -115,8 +116,10 @@ public class AddNodeHandler implements EventHandler<ActionEvent> {
 						// how to refresh the UI?
 						String absPath = existingPref.absolutePath();
 						Preferences updatedPref = existingPref.node(absPath);
-						PreferencesTreeItem boundItem = (PreferencesTreeItem) preferencesTreeCell.getTreeItem();
-						TreeView<Preferences> boundTree = preferencesTreeCell.getTreeView();
+						PreferencesTreeItem boundItem =(PreferencesTreeItem)
+								preferencesTreeCell.getTreeItem();
+						TreeView<Preferences> boundTree =
+								preferencesTreeCell.getTreeView();
 
 						boundItem.setValue(updatedPref);
 //						boundItem.setChildItemsCached(false);

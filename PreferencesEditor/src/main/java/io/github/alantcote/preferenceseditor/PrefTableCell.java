@@ -16,12 +16,14 @@ public class PrefTableCell extends TextFieldTableCell<Preference, String> {
 	 * @param aPropsPaneController The properties detail pane controller.
 	 * @param aConverter A string to string converter.
 	 */
-	public PrefTableCell(PropsPaneController aPropsPaneController, String2StringConverter aConverter) {
+	public PrefTableCell(PropsPaneController aPropsPaneController,
+			String2StringConverter aConverter) {
 		super(aConverter);
 
 		propsPaneController = aPropsPaneController;
 
-		this.setOnContextMenuRequested(new PrefTableCellContextMenuRequestHandler(this, propsPaneController));
+		setOnContextMenuRequested(new PrefTableCellContextMenuRequestHandler(
+				this, propsPaneController));
 	}
 
 	/**

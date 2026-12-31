@@ -7,7 +7,10 @@ import javafx.util.Callback;
 /**
  * A factory for preference table cells.
  */
-public class PrefTableCellFactory implements Callback<TableColumn<Preference, String>, TableCell<Preference, String>> {
+public class PrefTableCellFactory
+		implements Callback<TableColumn<Preference, String>,
+			TableCell<Preference, String>> {
+	
 	/**
 	 * The string to string converter.
 	 */
@@ -30,8 +33,10 @@ public class PrefTableCellFactory implements Callback<TableColumn<Preference, St
 	 * {@inheritDoc}
 	 */
 	@Override
-	public TableCell<Preference, String> call(TableColumn<Preference, String> arg0) {
-		PrefTableCell result = new PrefTableCell(propsPaneController, converter);
+	public TableCell<Preference, String>
+			call(TableColumn<Preference, String> arg0) {
+		PrefTableCell result =
+				new PrefTableCell(propsPaneController, converter);
 
 		return result;
 	}

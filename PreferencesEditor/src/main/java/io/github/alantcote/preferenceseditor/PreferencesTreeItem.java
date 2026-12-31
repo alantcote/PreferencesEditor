@@ -12,12 +12,14 @@ import javafx.scene.control.TreeItem;
 /**
  * A preferences tree item.
  */
-public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeChangeListener {
+public class PreferencesTreeItem extends TreeItem<Preferences>
+		implements NodeChangeListener {
 	
 	/**
 	 * This object's child items cache.
 	 */
-	protected ObservableList<TreeItem<Preferences>> children = super.getChildren();
+	protected ObservableList<TreeItem<Preferences>> children =
+			super.getChildren();
 
 	/**
 	 * Construct a new object.
@@ -36,8 +38,10 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 	 * @param treeItem The item whose child items are to be loaded.
 	 * @return The list of child items.
 	 */
-	protected ObservableList<TreeItem<Preferences>> buildChildren(TreeItem<Preferences> treeItem) {
-		ObservableList<TreeItem<Preferences>> children = FXCollections.observableArrayList();
+	protected ObservableList<TreeItem<Preferences>>
+			buildChildren(TreeItem<Preferences> treeItem) {
+		ObservableList<TreeItem<Preferences>> children =
+				FXCollections.observableArrayList();
 		Preferences pref = treeItem.getValue();
 		String[] childrenNames;
 
@@ -51,9 +55,11 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 			try {
 				children.add(createNode(systemRoot));
 			} catch (BackingStoreException e) {
-				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
+				System.err.println(
+						"PreferencesTreeItem.buildChildren(): caught . . .");
 				e.printStackTrace();
-				System.err.println("PreferencesTreeItem.buildChildren(): " + e.getLocalizedMessage());
+				System.err.println("PreferencesTreeItem.buildChildren(): " +
+						e.getLocalizedMessage());
 			}
 			
 			try {
@@ -73,15 +79,21 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 					}
 				}
 			} catch (BackingStoreException e) {
-				System.err.println("PreferencesTreeItem.buildChildren(): caught . . .");
+				System.err.println(
+						"PreferencesTreeItem.buildChildren(): caught . . .");
 				e.printStackTrace();
-				System.err.println("PreferencesTreeItem.buildChildren(): " + e.getLocalizedMessage());
+				System.err.println("PreferencesTreeItem.buildChildren(): " +
+						e.getLocalizedMessage());
 				
 				if (pref.isUserNode()) {
-					System.err.println("PreferencesTreeItem.buildChildren(): Anomalies may ensue.");
+					System.err.println(
+							"PreferencesTreeItem.buildChildren(): " +
+							"Anomalies may ensue.");
 				} else {
-					System.err.println("Access to the \"System\" preferences requires elevated privileges,");
-					System.err.println("so you may want to run this program as an admin or root.");
+					System.err.println("Access to the \"System\" preferences " +
+							"requires elevated privileges,");
+					System.err.println("so you may want to run this program " +
+							"as an admin or root.");
 				}
 			}
 		}
@@ -130,7 +142,8 @@ public class PreferencesTreeItem extends TreeItem<Preferences> implements NodeCh
 	 * @return The new item.
 	 * @throws BackingStoreException If one is thrown during childPref access.
 	 */
-	protected TreeItem<Preferences> createNode(Preferences childPref) throws BackingStoreException {
+	protected TreeItem<Preferences> createNode(Preferences childPref)
+			throws BackingStoreException {
 		PreferencesTreeItem item = new PreferencesTreeItem(childPref);
 		
 		// if childPref is a system node, probe to make sure we have access

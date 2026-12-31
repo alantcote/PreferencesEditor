@@ -43,7 +43,8 @@ public class PreferencesTreeCell extends TreeCell<Preferences> {
 	public PreferencesTreeCell() {
 		super();
 
-		ObjectProperty<EventHandler<? super ContextMenuEvent>> ocmr = onContextMenuRequestedProperty();
+		ObjectProperty<EventHandler<? super ContextMenuEvent>> ocmr =
+				onContextMenuRequestedProperty();
 
 		ocmr.setValue(new PrefCellContextMenuRequestHandler(this));
 	}
